@@ -1,0 +1,125 @@
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Inserts a blank line between shell prompts
+add_newline = false
+
+# Command prompt format config
+format = """
+[ ](fg:#7d2a2f)\
+$os\
+[ ](fg:#7d2a2f bg:#8b7449)\
+$directory\
+[](fg:#8b7449 bg:#233524)\
+$git_branch\
+$git_status\
+[ ](fg:#233524 bg:#253333)\
+$c\
+$cpp\
+$cmake\
+$lua\
+$nodejs\
+$php\
+$python\
+$ruby\
+[ ](fg:#253333 bg:#273142)\
+$docker\
+[ ](fg:#273142 bg:#422741)\
+$time\
+[  ](fg:#422741)\
+$character\
+"""
+
+# Replace the '❯' symbol in the prompt with the '➜'
+[character]
+success_symbol = '[➜](bold #85B695)'
+error_symbol = '[✖](bold #D47766)'
+
+# Disable the package module, hiding it from the prompt completely
+[package]
+disabled = true
+
+# Operating system configs
+[os]
+style = "bg:#7d2a2f"
+disabled = false
+
+[os.symbols]
+Arch = " "
+Kali = " "
+Linux = " "
+Raspbian = " "
+Ubuntu = " "
+
+# Directory configs
+[directory]
+style = "bg:#8b7449"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = " "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+# Language configs
+[c]
+symbol = " "
+format = '(via [ $symbol($version(-$name) )]($style))'
+
+[cpp]
+symbol = " "
+format = '(via [ $symbol($version(-$name) )]($style))'
+
+[cmake]
+symbol = " "
+format = '(via [ $symbol($version )]($style))'
+
+[docker_context]
+symbol = " "
+format = '[ $symbol $context ]($style)'
+
+[git_branch]
+style = "fg:#ffffff bg:#253333" 
+symbol = " "
+format = '[ $symbol $branch ]($style)'
+
+[git_commit]
+style = "fg:#ffffff bg:#253333"
+tag_symbol = '  '
+format = '[ $symbol ]($style)'
+
+[git_status]
+style = "fg:#ffffff bg:#253333"
+format = '([\[$all_status$ahead_behind\]]($style))'
+
+[hostname]
+ssh_symbol = " "
+
+[lua]
+symbol = " "
+format = '(via [ $symbol($version )]($style))'
+
+[nodejs]
+symbol = " "
+format = '(via [ $symbol($version )]($style))'
+
+[php]
+symbol = " "
+format = '(via [ $symbol($version )]($style))'
+
+[python]
+symbol = " "
+format = '(via [ ${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style))'
+
+[ruby]
+symbol = " "
+format = '(via [ $symbol($version )]($style))'
+
+[time]
+disabled = false
+time_format = "%R"  # Hour:Minute format
+style = "fg:#ffffff bg:#422741"
+format = '[   $time ]($style)'
