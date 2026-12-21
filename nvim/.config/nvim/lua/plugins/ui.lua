@@ -28,7 +28,7 @@ return {
 	},
 	{
 		"nvim-telescope/telescope.nvim",
-		tag = "0.1.8",
+		tag = "v0.2.2",
 		event = "VimEnter",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
