@@ -15,3 +15,4 @@ source ~/.config/bash/aliases/git.sh
 source ~/.config/bash/aliases/system.sh
 
 eval "$(starship init bash)"
+export PATH="$HOME/.local/bin:$PATH"

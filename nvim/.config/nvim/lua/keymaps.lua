@@ -1,5 +1,0 @@
-vim.keymap.set({ 'n', 'i', 'v' }, 'jk', '<Esc>', { desc =  "Escape" })
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = "Clear highlights on search when pressing <Esc> in normal Mode" })
-vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = "Exit terminal mode" })
-vim.keymap.set({ 'n', 'i', 'v' }, '<leader>fs', '<esc><cmd>w<cr>a', { desc = "Save and return to insert mode" })
-vim.keymap.set({ 'n', 'i', 'v' }, '<leader>q', '<esc><cmd>wqa<cr>', { desc = "Save all and quit" })
