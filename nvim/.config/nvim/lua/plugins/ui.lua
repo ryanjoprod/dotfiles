@@ -101,7 +101,7 @@ return {
 		build = ":TSUpdate",
 		main = "nvim-treesitter.configs",
 		opts = {
-			ensure_installed = {},
+			ensure_installed = {"c", "cpp", "cmake"},
 			auto_install = true,
 			highlight = {
 				enable = true,
