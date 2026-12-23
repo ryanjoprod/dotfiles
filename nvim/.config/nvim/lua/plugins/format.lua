@@ -1,6 +1,7 @@
 return {
   {
     -- Autoformat
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
     "stevearc/conform.nvim",
     event = { "BufWritePre" },
     cmd = { "ConformInfo" },
