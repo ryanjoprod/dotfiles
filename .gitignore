@@ -1,2 +1,6 @@
+bash/
+
 lazy-lock.json
+nvim-pack-lock.json
+
 *.bak
