@@ -18,6 +18,15 @@ return {
 				ruby = {
 					"rubocop",
 				},
+        cpp = {
+          "clangtidy",
+        },
+        cmake = {
+          "cmakelint",
+        },
+        yaml = {
+          "yamllint"
+        }
 			}
 
 			-- Create autocommand which carries out the actual linting

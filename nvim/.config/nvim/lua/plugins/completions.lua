@@ -6,22 +6,20 @@ return {
 		version = "1.*",
 		dependencies = {
 			-- Snippet Engine
-			{
-				"L3MON4D3/LuaSnip",
-				version = "2.*",
-				build = (function()
-					-- Build Step is needed for regex support in snippets.
-					-- This step is not supported in many windows environments.
-					-- Remove the bellow ondition to re-enable on windows.
-					if vim.fn.has("win32") == 1 or vim.fn.executable("make") == 0 then
-						return
-					end
-					return "make install_jsregexp"
-				end)(),
-				dependencies = {}, -- maybe use 'rafamadriz/friendly-snippets' in the future
-				opts = {},
-			},
 			"folke/lazydev.nvim",
+      {
+        "L3MON4D3/LuaSnip",
+        version = "v2.*",
+        build = "make install_jsregexp",
+				dependencies = {
+					{
+						'rafamadriz/friendly-snippets',
+						config = function()
+--							require("luasnip.loaders.from_vscode").lazy_load()
+						end,
+					}
+				}
+      }
 		},
 		--- @module 'blink.cmp'
 		--- @type blink.cmp.Config
@@ -33,10 +31,22 @@ return {
 				nerd_font_variant = "normal",
 			},
 			completion = {
-				documentation = { auto_show = false, auto_show_delay_ms = 500 },
+				documentation = { auto_show = true, auto_show_delay_ms = 500 },
+        ghost_text = { enabled = true },
+        keyword = { range = "full" },
+        list = { selection = { preselect = false, auto_insert = true } },
+        menu = {
+          auto_show = false,
+          draw = {
+            columns = {
+              { "label", "label_description", gap = 1 },
+              { "kind_icon", "kind" },
+            }
+          }
+        }
 			},
 			sources = {
-				default = { "lsp", "path", "snippets", "lazydev" },
+				default = { "lsp", "path", "snippets", "lazydev", "buffer" },
 				providers = {
 					lazydev = { module = "lazydev.integrations.blink", score_offset = 100 },
 				},

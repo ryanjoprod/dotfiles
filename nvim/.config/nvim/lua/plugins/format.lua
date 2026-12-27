@@ -34,6 +34,9 @@ return {
       formatters_by_ft = {
         lua = { "stylua" },
         markdown = { "markdownlint-cli2", "markdownlint", "prettierd" },
+        cpp = { "clang-format" },
+        cmake = { "cmake_format" },
+        yaml = { "prettierd" },
       },
     },
     config = function()
@@ -51,6 +54,9 @@ return {
   },
   {
     "NMAC427/guess-indent.nvim",
+    config = function()
+      require('guess-indent').setup{}
+    end,
   },
   {
     -- Indentation guides
