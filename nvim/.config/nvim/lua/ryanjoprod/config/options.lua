@@ -3,7 +3,9 @@ vim.opt.number = true  -- Line numbers
 vim.opt.relativenumber = true  -- Relative line numbers
 vim.opt.title = true  -- Use titlestring for window
 vim.opt.cursorline = true  -- Highlight current line
-vim.opt.wrap = false  -- Don't wrap lines
+vim.opt.wrap = true  -- Don't wrap lines
+vim.opt.linebreak = true;
+vim.opt.breakindent = true;
 vim.opt.scrolloff = 10  -- Keep 10 lines above/below cursor
 vim.opt.sidescrolloff = 8  -- Kepp 8 columns left/right of cursor
 

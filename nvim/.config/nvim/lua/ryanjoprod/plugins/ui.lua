@@ -7,7 +7,7 @@ vim.cmd.colorscheme("melange")
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
 
--- Custom tabline setup (craftzdog's code)
+-- Custom tabline setup (ryanjoprod's code)
 require("ryanjoprod.utils.tabline").setup()
 vim.o.showtabline = 1
 vim.o.tabline = "%!v:lua.require('ryanjoprod.utils.tabline').render()"
@@ -46,9 +46,9 @@ require("snacks").setup({
 })
 
 require("tiny-cmdline").setup({
-  position = {
-    y = "20%"
-  }
+	position = {
+		y = "20%",
+	},
 })
 
 require("lualine").setup({
@@ -171,23 +171,23 @@ require("codediff").setup({
 })
 
 vim.diagnostic.config({
-  underline = true,
-  update_in_insert = false,
-  virtual_text = {
-    spacing = 4,
-    source = "if_many",
-    prefix = "●",
-    format = function(diagnostic)
-      return string.format("%s (%s: %s)", diagnostic.messages, diagnostic.source, diagnostic.code)
-    end,
-  },
-  severity_sort = true,
-  signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = icons.diagnostics.Error,
-      [vim.diagnostic.severity.WARN] = icons.diagnostics.Warn,
-      [vim.diagnostic.severity.HINT] = icons.diagnostics.Hint,
-      [vim.diagnostic.severity.INFO] = icons.diagnostics.Info,
-    },
-  },
+	underline = true,
+	update_in_insert = false,
+	virtual_text = {
+		spacing = 4,
+		source = "if_many",
+		prefix = "●",
+		format = function(diagnostic)
+			return string.format("%s (%s: %s)", diagnostic.messages, diagnostic.source, diagnostic.code)
+		end,
+	},
+	severity_sort = true,
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = icons.diagnostics.Error,
+			[vim.diagnostic.severity.WARN] = icons.diagnostics.Warn,
+			[vim.diagnostic.severity.HINT] = icons.diagnostics.Hint,
+			[vim.diagnostic.severity.INFO] = icons.diagnostics.Info,
+		},
+	},
 })
